@@ -1,3 +1,9 @@
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+boolean debug = true;
 
 public void main(String[] args) {
     System.out.println("Hello, World!");
@@ -6,15 +12,25 @@ public void main(String[] args) {
 
     animal horse = new animal(5, 4, true, 550, "Blaze");
     System.out.println("Horseness of horse: " + isHorse(horse));
+    
+    try {
+    File file = new File("horseNames.csv");
+    Scanner fileReader = new Scanner(file);
+    while (fileReader.hasNextLine()) {
+        horseNames.add(fileReader.nextLine());
+    }
+        fileReader.close();
+        } catch (FileNotFoundException e) {
+        System.out.println("An error occurred while reading horse names.");
+        e.printStackTrace();
+        }
+    if (debug) {
+        System.out.println(horseNames);
+    }
 }
 
-String[] horseNames = {
-    "Thunder", "Storm", "Midnight", "Shadow", "Blaze", "Copper", 
-    "Dusty", "Comet", "Bandit", "Scout", "Duke", "Ranger", "Ace", "Jasper", "Apollo", "Atlas", 
-    "Clover", "Willow", "Maple", "Sage", "Rusty", "Lucky", "Silver", "Onyx", "Ember", "Echo", "River", 
-    "Dakota", "Phoenix", "Maverick", "Buck", "Tango", "Rocket", "Trigger", "Spirit", "Whiskey", "Blue", "Star", 
-    "Moonlight", "Sundance"
-};
+ArrayList<String> horseNames = new ArrayList<>();
+
 public float isHorse(animal animal) {
     float horseness = 0.0f;
     if (animal.age > 30) {
